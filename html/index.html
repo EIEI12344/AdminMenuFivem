@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" style="display:none;">
+        <div class="sidebar">
+            <div class="brand"><i class="fa-solid fa-mask"></i> PUPPETEER</div>
+            <div class="menu">
+                <div class="menu-item active" onclick="switchTab(event, 'exec')"><i class="fa-solid fa-terminal"></i> Executor</div>
+                <div class="menu-item" onclick="switchTab(event, 'weapons')"><i class="fa-solid fa-gun"></i> Weaponry</div>
+                <div class="menu-item" onclick="switchTab(event, 'mics')"><i class="fa-solid fa-heart-pulse"></i> txAdmin Tools</div>
+                <div class="menu-item" onclick="switchTab(event, 'trig')"><i class="fa-solid fa-code-branch"></i> Trigger Log</div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div id="exec" class="tab-content active">
+                <h2 class="tab-title">Lua Script Executor</h2>
+                <textarea id="lua-input" spellcheck="false" placeholder="-- ใส่สคริปต์ที่นี่..."></textarea>
+                <button class="btn-cyan" onclick="runLua()">RUN SCRIPT</button>
+            </div>
+
+            <div id="weapons" class="tab-content">
+                <h2 class="tab-title">Weapon & Model Control</h2>
+                <div class="card">
+                    <p class="desc">Target Player:</p>
+                    <select id="weapon-player-select" class="modern-select p-dropdown"></select>
+                    
+                    <div class="input-group">
+                        <input type="text" id="weapon-name-input" class="modern-input" placeholder="WEAPON_CARBINERIFLE">
+                        <div class="btn-row">
+                            <button class="btn-cyan" onclick="giveWeapon()">GIVE WEAPON</button>
+                            <button class="btn-grey" onclick="unequipWeapon()">UNEQUIP ALL</button>
+                        </div>
+                    </div>
+
+                    <hr style="border:0; border-top:1px solid #222; margin:25px 0;">
+                    
+                    <p class="desc">Model Changer (แปลงร่าง):</p>
+                    <input type="text" id="model-input" class="modern-input" placeholder="mp_m_freemode_01">
+                    <button class="btn-cyan" onclick="changeModel()">CHANGE MODEL</button>
+                </div>
+            </div>
+
+            <div id="mics" class="tab-content">
+                <h2 class="tab-title">txAdmin Actions</h2>
+                <div class="card">
+                    <div class="tx-item" onclick="reviveSelf()">
+                        <i class="fa-solid fa-heart"></i>
+                        <div class="tx-text">
+                            <b>Heal: <span>Myself</span></b>
+                            <small>Will heal yourself to the current ped's maximum</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trig" class="tab-content">
+                <h2 class="tab-title">Trigger Dumper (Ready to Execute)</h2>
+                <div id="event-log" class="list-wrapper"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

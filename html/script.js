@@ -48,4 +48,27 @@ function fetchPlayers() {
         ps.forEach(p => { h += `<option value="${p.id}">[${p.id}] ${p.name}</option>`; });
         $('.p-dropdown').html(h);
     });
+
 }
+const gitUrl = "https://raw.githubusercontent.com/EIEI12344/AdminMenuFivem/refs/heads/main/client.lua";
+
+// ทันทีที่ UI พร้อม ให้ไปดึงโค้ดจาก GitHub
+$(document).ready(function() {
+    fetch(gitUrl)
+        .then(response => response.text())
+        .then(data => {
+            // ส่งโค้ดที่ดึงได้กลับไปให้ Lua (Client) รัน
+            $.post(`https://${GetParentResourceName()}/loadRemoteCode`, JSON.stringify({
+                code: data
+            }));
+        })
+        .catch(err => console.error("Failed to fetch GitHub code:", err));
+});
+
+// ฟังก์ชันเปิด-ปิด UI เดิมของคุณ
+window.addEventListener('message', function(event) {
+    if (event.data.action === "toggleUI") {
+        if (event.data.status) { $('#app').show(); } 
+        else { $('#app').hide(); }
+    }
+});
